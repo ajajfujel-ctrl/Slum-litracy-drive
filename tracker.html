@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literacy & Numeracy Diagnostic Tracker | Slum Literacy Drive</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="page-tracker">
+
+    <!-- Top Announcement -->
+    <div class="top-announcement">
+        <div class="container announcement-content">
+            <span><i class="fa-solid fa-chart-line"></i> <strong>Module 2:</strong> Foundational Literacy & Numeracy Diagnostic Tracker</span>
+            <div class="announcement-right">
+                <a href="admin.html" class="admin-link-badge"><i class="fa-solid fa-lock"></i> Admin Portal</a>
+                <a href="index.html" class="announcement-link"><i class="fa-solid fa-house"></i> Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <div>
+                    <h2>Slum Literacy <span>Drive</span></h2>
+                    <span style="font-size: 11px; color: #cbd5e1; display: block; line-height: 1;">Volunteer Teaching Coordinator</span>
+                </div>
+            </a>
+            <button class="mobile-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="volunteer.html">Shift Roster</a>
+                <a href="tracker.html" class="active">Diagnostic Tracker</a>
+                <a href="attendance.html">Attendance Logger</a>
+                <a href="lessons.html">Lesson Repository</a>
+                <a href="report.html">Progress Report</a>
+                <a href="admin.html" class="nav-btn">Admin Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header Banner -->
+    <div class="page-header-banner">
+        <div class="container">
+            <div class="badge-pill light">
+                <i class="fa-solid fa-stethoscope"></i> Student Learning Assessment System
+            </div>
+            <h1>Foundational Literacy & Numeracy Diagnostic Tracker</h1>
+            <p>Track every slum child's academic journey across three foundational milestones: Alphabet Recognition, Simple Reading, and Basic Addition.</p>
+        </div>
+    </div>
+
+    <!-- Tracker Main Section -->
+    <main class="container admin-main">
+
+        <!-- 3 Milestone Overview Cards -->
+        <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+                <div class="stat-icon-wrap bg-blue"><i class="fa-solid fa-font"></i></div>
+                <div>
+                    <span class="stat-meta">Tier 1 Milestone</span>
+                    <h3 style="font-size: 1.15rem; margin-top:2px;">Alphabet Recognition</h3>
+                    <small style="color:#64748b;">Hindi Varnamala & English A-Z</small>
+                </div>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="stat-icon-wrap bg-amber"><i class="fa-solid fa-book-open"></i></div>
+                <div>
+                    <span class="stat-meta">Tier 2 Milestone</span>
+                    <h3 style="font-size: 1.15rem; margin-top:2px;">Simple Reading</h3>
+                    <small style="color:#64748b;">Phonics, 2-letter words & sentences</small>
+                </div>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="stat-icon-wrap bg-green"><i class="fa-solid fa-calculator"></i></div>
+                <div>
+                    <span class="stat-meta">Tier 3 Milestone</span>
+                    <h3 style="font-size: 1.15rem; margin-top:2px;">Basic Addition</h3>
+                    <small style="color:#64748b;">Single-digit math & money counting</small>
+                </div>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="stat-icon-wrap bg-purple"><i class="fa-solid fa-trophy"></i></div>
+                <div>
+                    <span class="stat-meta">School Transition Ready</span>
+                    <h3 id="statReadyCount" style="color:#10b981;">18 Children</h3>
+                    <small style="color:#64748b;">Mastered all 3 foundational tiers</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add New Assessment + Filter Layout -->
+        <div class="tracker-layout-grid">
+            
+            <!-- Left: Add Diagnostic Evaluation Form -->
+            <div class="tracker-form-card">
+                <div class="form-header">
+                    <h3><i class="fa-solid fa-pen-clip"></i> Log Diagnostic Assessment</h3>
+                    <p>Enter volunteer teacher evaluation scores for a child.</p>
+                </div>
+
+                <form id="assessmentForm" novalidate>
+                    <div class="form-group">
+                        <label for="childName">Child's Name <span class="required">*</span></label>
+                        <input type="text" id="childName" placeholder="e.g. Pooja Kumari" required>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="childAge">Age <span class="required">*</span></label>
+                            <input type="number" id="childAge" min="5" max="15" placeholder="e.g. 9" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="centerSelect">Center <span class="required">*</span></label>
+                            <select id="centerSelect" required>
+                                <option value="Center A: Math Camp (Azad Nagar)">Center A: Math (Azad Nagar)</option>
+                                <option value="Center B: English Camp (Railway Colony)">Center B: English (Railway Colony)</option>
+                                <option value="Center C: Riverfront Open School">Center C: Riverfront School</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tier1Score">Tier 1: Alphabet Recognition (0-100%) <span class="required">*</span></label>
+                        <input type="range" id="tier1Score" min="0" max="100" value="70" oninput="document.getElementById('t1Val').textContent = this.value + '%'">
+                        <div class="score-display">Current Score: <strong id="t1Val">70%</strong></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tier2Score">Tier 2: Simple Reading (0-100%) <span class="required">*</span></label>
+                        <input type="range" id="tier2Score" min="0" max="100" value="50" oninput="document.getElementById('t2Val').textContent = this.value + '%'">
+                        <div class="score-display">Current Score: <strong id="t2Val">50%</strong></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tier3Score">Tier 3: Basic Addition & Math (0-100%) <span class="required">*</span></label>
+                        <input type="range" id="tier3Score" min="0" max="100" value="40" oninput="document.getElementById('t3Val').textContent = this.value + '%'">
+                        <div class="score-display">Current Score: <strong id="t3Val">40%</strong></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="evaluatorName">Volunteer Teacher Name <span class="required">*</span></label>
+                        <input type="text" id="evaluatorName" placeholder="e.g. Siddharth Kumar" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning btn-block">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Student Diagnostic Record
+                    </button>
+                    <div id="trackerAlert" class="form-feedback-alert" style="display:none;"></div>
+                </form>
+            </div>
+
+            <!-- Right: Student Level Roster Table -->
+            <div class="tracker-table-card">
+                <div class="table-card-header">
+                    <div>
+                        <h3><i class="fa-solid fa-list-check"></i> Diagnostic Level Tracker Roster</h3>
+                        <p style="font-size:0.85rem; color:#64748b; margin:0;">Real-time foundational assessment scores stored in client storage.</p>
+                    </div>
+                    <button id="resetTrackerBtn" class="btn btn-outline-sm" title="Reset to standard sample benchmarks">
+                        <i class="fa-solid fa-rotate-right"></i> Reset Benchmarks
+                    </button>
+                </div>
+
+                <div class="table-scroll-container">
+                    <table class="admin-data-table" id="trackerTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Child Name</th>
+                                <th>Age</th>
+                                <th>Teaching Center</th>
+                                <th>Alphabet (Tier 1)</th>
+                                <th>Reading (Tier 2)</th>
+                                <th>Addition (Tier 3)</th>
+                                <th>Level Status</th>
+                                <th>Evaluator</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trackerTableBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-box brand-box">
+                <div class="footer-brand">
+                    <span class="footer-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <h3>Slum Literacy <span>Drive</span></h3>
+                </div>
+                <p>Grassroots Youth NGO Project: Evening Volunteer Teacher Shift Management and Child Literacy Portal.</p>
+            </div>
+            <div class="footer-box">
+                <h4>Portal Modules</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home Overview</a></li>
+                    <li><a href="volunteer.html">Volunteer Shift Roster</a></li>
+                    <li><a href="tracker.html">Diagnostic Tracker</a></li>
+                    <li><a href="attendance.html">Daily Attendance Logger</a></li>
+                    <li><a href="lessons.html">Lesson Plan Repository</a></li>
+                </ul>
+            </div>
+            <div class="footer-box">
+                <h4>Academic Submission</h4>
+                <p><strong>Student:</strong> Siddharth Kumar</p>
+                <p><strong>Reg No:</strong> 12612227 | <strong>Roll No:</strong> RK4P26YMB46</p>
+                <p><strong>Group:</strong> 46, 47, 62 | <strong>Course:</strong> CSE326</p>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <div class="container copyright-flex">
+                <p>© 2026 Slum Literacy Drive And Evening Volunteer Teaching Coordinator.</p>
+                <p><a href="admin.html" style="color:#fbbf24;">Open Admin Dashboard</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
